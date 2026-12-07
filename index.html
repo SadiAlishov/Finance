@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f6fb" />
+  <title>Zeynəb Finance — Şəxsi Büdcə Meneceri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-locked">
+  <section class="login-screen" id="loginScreen" aria-label="Giriş paneli">
+    <div class="login-glow login-glow-one"></div><div class="login-glow login-glow-two"></div>
+    <div class="login-card" id="loginCard">
+      <div class="login-brand"><span class="login-brand-mark"><span></span><span></span><span></span></span><span><strong>Zeynəb</strong><small>PERSONAL FINANCE</small></span></div>
+      <div class="login-avatar">Z</div><span class="login-eyebrow">ŞƏXSİ MALİYYƏ PANELİ</span>
+      <h1>Xoş gəlmisən, Zeynəb.</h1><p class="login-description">Davam etmək üçün şəxsi hesabına daxil ol.</p>
+      <form id="loginForm" autocomplete="off">
+        <label class="login-field"><span>İstifadəçi adı</span><div class="login-input-wrap"><span class="login-input-icon">♙</span><input id="loginUsername" type="text" placeholder="İstifadəçi adını daxil et" autocomplete="username" required></div></label>
+        <label class="login-field"><span>Giriş kodu</span><div class="login-input-wrap"><span class="login-input-icon">⌑</span><input id="loginPassword" type="password" placeholder="••••" autocomplete="current-password" required><button type="button" id="togglePassword" class="password-toggle" aria-label="Kodu göstər">Göstər</button></div></label>
+        <p class="login-error" id="loginError" role="alert"></p><button class="loğı54öÇŞ7i6tg7gin-submit" type="submit"><span>Şəxsi panelə daxil ol</span><b>→</b></button><div class="login-success" id="loginSuccess" aria-live="polite"><span class="success-check">✓</span><strong>Giriş uğurludur</strong><small>Şəxsi panel hazırlanır...</small></div>
+      </form><div class="login-security"><span>✧</span> Şəxsi maliyyə məlumatların bir yerdə</div><div class="login-footer">Zeynəb Finance <span>•</span> 2026</div>
+    </div>
+  </section>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Zeynəb Finance ana səhifə">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Zeynəb</span>
+      </a>
+
+      <div class="side-label">MENYU</div>
+      <nav class="nav-list" aria-label="Əsas menyu">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span><span>İcmal</span></button>
+        <button class="nav-item" data-view="transactions"><span class="nav-icon">↔</span><span>Əməliyyatlar</span><span class="nav-count" id="transactionCount">0</span></button>
+        <button class="nav-item" data-view="budgets"><span class="nav-icon">▤</span><span>Büdcələr</span></button>
+        <button class="nav-item" data-view="goals"><span class="nav-icon">◎</span><span>Məqsədlər</span></button>
+        <button class="nav-item" data-view="insights"><span class="nav-icon">⌁</span><span>Analitika</span></button>
+      </nav>
+
+      <div class="side-promo">
+        <div class="promo-orbit">✦</div>
+        <div class="promo-title">Maliyyəni nəzarətdə saxla</div>
+        <p>Kiçik addımlar böyük maliyyə vərdişləri yaradır.</p>
+        <button class="promo-button" data-action="add-transaction">+ Əməliyyat əlavə et</button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Tənzimləmələr</span></button>
+        <div class="profile-mini">
+          <div class="avatar">Z</div>
+          <div><strong>Zeynəb</strong><small>Şəxsi hesab</small></div>
+          <button class="dots" id="logoutButton" aria-label="Hesabdan çıx">↪</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Menyunu aç">☰</button>
+        <div class="breadcrumb"><span>İş sahəsi</span><b>/</b><strong id="pageCrumb">İcmal</strong></div>
+        <div class="top-actions">
+          <label class="search-box">
+            <span>⌕</span>
+            <input type="search" id="globalSearch" placeholder="Əməliyyat və ya məbləğ axtar..." />
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="icon-button" id="notificationButton" aria-label="Bildirişlər">♧<i></i></button>
+          <button class="avatar top-avatar" aria-label="Profil">Z</button>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow" id="todayLabel">ŞƏXSİ MALİYYƏ PANELİ</div>
+            <h1 id="pageTitle">Xoş gəldin, Zeynəb <span class="wave">✦</span></h1>
+            <p id="pageSubtitle">Maliyyə vəziyyətinə ümumi baxış.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-light" id="exportButton"><span>↓</span> Hesabatı yüklə</button>
+            <button class="button button-primary" data-action="add-transaction"><span>＋</span> Yeni əməliyyat</button>
+          </div>
+        </div>
+
+        <div id="overviewView" class="view-panel">
+          <div class="summary-grid">
+            <article class="balance-card">
+              <div class="card-topline"><span>Ümumi balans</span><span class="balance-icon">◈</span></div>
+              <div class="balance-amount" id="totalBalance">₼0.00</div>
+              <div class="balance-foot">
+                <div><span class="trend trend-up">↗</span><strong id="totalIncome">₼0.00</strong><small>Ümumi gəlir</small></div>
+                <div><span class="trend trend-down">↘</span><strong id="totalExpense">₼0.00</strong><small>Ümumi xərc</small></div>
+              </div>
+              <div class="balance-decoration"></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-head"><span>Bu ay gəlir</span><span class="stat-icon green">↗</span></div>
+              <strong id="monthIncome">₼0.00</strong>
+              <div class="stat-foot"><span class="tiny-dot green-dot"></span> <span>Bu ay daxil olan məbləğ</span></div>
+              <div class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-head"><span>Bu ay xərc</span><span class="stat-icon red">↘</span></div>
+              <strong id="monthExpense">₼0.00</strong>
+              <div class="stat-foot"><span class="tiny-dot red-dot"></span> <span>Bu ay xərclənən məbləğ</span></div>
+              <div class="mini-bars expense-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="stat-card savings-card">
+              <div class="stat-head"><span>Yığım faizi</span><span class="stat-icon violet">✧</span></div>
+              <strong id="savingRate">0%</strong>
+              <div class="stat-foot"><span class="tiny-dot violet-dot"></span> <span>Gəlirdən saxlanılan hissə</span></div>
+              <div class="saving-progress"><span id="savingProgress"></span></div>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel chart-panel">
+              <div class="panel-header">
+                <div><h2>Gəlir və xərclər</h2><p> maliyyə axınının dinamikası</p></div>
+                <div class="chart-controls">
+                  <div class="legend"><span><i class="legend-income"></i> Gəlir</span><span><i class="legend-expense"></i> Xərc</span></div>
+                  <select id="chartPeriod" aria-label="Qrafik dövrü"><option value="6">Son 6 ay</option><option value="12">Son 12 ay</option></select>
+                </div>
+              </div>
+              <div class="chart-wrap"><canvas id="financeChart" aria-label="Gəlir və xərc qrafiki"></canvas></div>
+              <div class="chart-summary"><span>Seçilmiş dövr üzrə</span><strong id="chartNet">₼0.00 xalis fərq</strong></div>
+            </article>
+
+            <article class="panel budget-panel">
+              <div class="panel-header"><div><h2>Büdcə bölgüsü</h2><p>Xərclərin kateqoriyalar üzrə payı</p></div><button class="text-button" data-view="budgets">Hamısı <span>→</span></button></div>
+              <div class="donut-wrap"><div class="donut" id="categoryDonut"><div><strong id="donutTotal">₼0</strong><small>Ümumi xərc</small></div></div></div>
+              <div class="category-legend" id="categoryLegend"></div>
+            </article>
+          </div>
+
+          <div class="bottom-grid">
+            <article class="panel transactions-panel">
+              <div class="panel-header"><div><h2>Son əməliyyatlar</h2><p>Hesabındakı son hərəkətlər</p></div><button class="text-button" data-view="transactions">Hamısına bax <span>→</span></button></div>
+              <div class="table-wrap"><table><thead><tr><th>ƏMƏLİYYAT</th><th>KATEQORİYA</th><th>TARİX</th><th>MƏBLƏĞ</th></tr></thead><tbody id="recentTransactions"></tbody></table></div>
+            </article>
+            <article class="panel goal-widget">
+              <div class="panel-header"><div><h2>Əmanət məqsədi</h2><p>Hədəfinə doğru irəlilə</p></div><span class="goal-spark">✦</span></div>
+              <div class="goal-visual"><div class="goal-circle"><span>✧</span></div><div><small>Əsas məqsəd</small><h3 id="goalName">Yeni noutbuk</h3><strong id="goalAmount">₼0 <small>/ ₼3,000</small></strong></div></div>
+              <div class="goal-progress"><span id="goalProgress"></span></div>
+              <div class="goal-foot"><span id="goalPercent">0% tamamlandı</span><button class="text-button" data-view="goals">Məqsədlər <span>→</span></button></div>
+            </article>
+          </div>
+        </div>
+
+        <div id="transactionsView" class="view-panel hidden">
+          <article class="panel full-panel">
+            <div class="panel-header"><div><h2>Bütün əməliyyatlar</h2><p>Gəlir və xərclərini idarə et</p></div><button class="button button-primary" data-action="add-transaction">＋ Əlavə et</button></div>
+            <div class="filters"><select id="typeFilter"><option value="all">Bütün növlər</option><option value="income">Gəlir</option><option value="expense">Xərc</option></select><select id="categoryFilter"><option value="all">Bütün kateqoriyalar</option></select><select id="sortFilter"><option value="newest">Ən yeni</option><option value="oldest">Ən köhnə</option><option value="highest">Məbləğ: çoxdan aza</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>ƏMƏLİYYAT</th><th>NÖV</th><th>KATEQORİYA</th><th>TARİX</th><th>MƏBLƏĞ</th><th></th></tr></thead><tbody id="allTransactions"></tbody></table></div>
+            <div class="empty-state hidden" id="emptyTransactions">Bu filtrə uyğun əməliyyat tapılmadı.</div>
+          </article>
+        </div>
+
+        <div id="budgetsView" class="view-panel hidden">
+          <div class="section-intro"><div><h2>Aylıq büdcələr</h2><p>Kateqoriyalar üzrə limitlərini müəyyən et və xərclərini izlə.</p></div><button class="button button-primary" id="addBudgetButton">＋ Büdcə yarat</button></div>
+          <div class="budget-list" id="budgetList"></div>
+        </div>
+
+        <div id="goalsView" class="view-panel hidden">
+          <div class="section-intro"><div><h2>Maliyyə məqsədləri</h2><p>Planlarını konkret hədəflərə çevir.</p></div><button class="button button-primary" id="addGoalButton">＋ Məqsəd yarat</button></div>
+          <div class="goal-list" id="goalList"></div>
+        </div>
+
+        <div id="insightsView" class="view-panel hidden">
+          <div class="section-intro"><div><h2>Maliyyə analitikası</h2><p>Vərdişlərini anla, daha düzgün maliyyə qərarları ver.</p></div><span class="period-pill">Cari ay</span></div>
+          <div class="insight-grid" id="insightCards"></div>
+          <article class="panel insight-note"><div class="insight-icon">✦</div><div><h3>Kiçik tövsiyə</h3><p id="insightTip">Əməliyyatlarını qeyd etdikcə şəxsi maliyyə analitikan burada formalaşacaq.</p></div></article>
+        </div>
+
+        <div id="settingsView" class="view-panel hidden">
+          <article class="panel settings-panel"><div class="panel-header"><div><h2>Hesab tənzimləmələri</h2><p>Panelin görünüşünü və məlumatlarını idarə et</p></div></div>
+            <div class="setting-row"><div><strong>Valyuta</strong><small>Məbləğlərin göstəriləcəyi valyuta</small></div><select id="currencySelect"><option value="AZN">AZN — Azərbaycan manatı</option><option value="USD">USD — ABŞ dolları</option><option value="EUR">EUR — Avro</option><option value="TRY">TRY — Türk lirəsi</option></select></div>
+            <div class="setting-row"><div><strong>Demo məlumatları bərpa et</strong><small>Nümunə əməliyyatları yenidən əlavə et</small></div><button class="button button-light" id="resetData">Məlumatları bərpa et</button></div>
+            <div class="setting-row danger-row"><div><strong>Bütün məlumatları sil</strong><small>Bu əməliyyat brauzerdə saxlanılan məlumatları siləcək.</small></div><button class="button button-danger" id="clearData">Məlumatları sil</button></div>
+            <p class="settings-hint">Qeyd: Bu versiya HTML, CSS və JavaScript ilə hazırlanmış frontend prototipidir. Məlumatlar bu brauzerin LocalStorage yaddaşında saxlanılır.</p>
+          </article>
+        </div>
+
+        <footer class="footer"><span>© 2026 Zeynəb Finance</span><span>Şəxsi maliyyə idarəetməsi <i>•</i> Ağıllı büdcə, rahat həyat</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><span class="eyebrow">MALİYYƏ QEYDİ</span><h2 id="modalTitle">Yeni əməliyyat</h2></div><button class="close-modal" id="closeModal" aria-label="Bağla">×</button></div>
+      <form id="transactionForm">
+        <div class="type-switch"><button type="button" class="type-option selected" data-type="expense">Xərc</button><button type="button" class="type-option" data-type="income">Gəlir</button></div>
+        <input type="hidden" id="transactionType" value="expense">
+        <label class="form-field"><span>Əməliyyatın adı</span><input id="transactionName" required maxlength="60" placeholder="Məsələn, Market alış-verişi"></label>
+        <div class="form-two"><label class="form-field"><span>Məbləğ</span><input id="transactionAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label class="form-field"><span>Tarix</span><input id="transactionDate" type="date" required></label></div>
+        <label class="form-field"><span>Kateqoriya</span><select id="transactionCategory" required></select></label>
+        <label class="form-field"><span>Qeyd <small>(istəyə bağlı)</small></span><textarea id="transactionNote" rows="2" placeholder="Əlavə qeyd..."></textarea></label>
+        <button class="button button-primary submit-button" type="submit">Əməliyyatı yadda saxla <span>→</span></button>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
